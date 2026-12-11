@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haq · ஹக்: welfare for elderly &amp; differently abled citizens, without paperwork or scams</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">ஹக்</div>
+    <div>
+      <h1>Haq <span>· benefits for elderly &amp; differently abled citizens, without paperwork or scams</span></h1>
+      <p class="sub">Round 1 prototype · Team Code Crackers · AI for Bharat · Governance &amp; Public Services · synthetic data only</p>
+    </div>
+  </div>
+  <div class="controls">
+    <label>Language
+      <select id="lang">
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="en">English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <optgroup label="Pilot via Bhashini (22 languages)">
+          <option disabled>తెలుగు · ಕನ್ನಡ · മലയാളം</option>
+          <option disabled>বাংলা · मराठी · ગુજરાતી · ਪੰਜਾਬੀ</option>
+          <option disabled>ଓଡ଼ିଆ · অসমীয়া · اردو · + 8 more</option>
+        </optgroup>
+      </select>
+    </label>
+    <label class="chk"><input type="checkbox" id="speak" checked> Speak prompts</label>
+    <span id="llm" class="pill"></span>
+    <button id="reset" class="ghost">Reset demo</button>
+  </div>
+</header>
+
+<section class="failbar">
+  <strong>Failure drill</strong>
+  <label class="chk"><input type="checkbox" data-toggle="asrNoise"> Bad line / dialect not understood</label>
+  <label class="chk"><input type="checkbox" data-toggle="registryDown"> Government registry down</label>
+  <label class="chk"><input type="checkbox" data-toggle="nameMismatch"> Name mismatch across records</label>
+  <span class="hint">Also try: 🚨 scam call, 🔓 insider edit, hanging up mid-call, kiosk offline, SMS STOP.</span>
+</section>
+
+<main>
+  <!-- CITIZEN -->
+  <section class="col">
+    <h2><span class="num">1</span> Citizen</h2>
+    <div class="tabs">
+      <button class="tab active" data-mode="ivr">📞 Basic phone</button>
+      <button class="tab" data-mode="kiosk">🏪 e-Sevai kiosk</button>
+      <button class="tab" data-mode="sms">💬 SMS (deaf)</button>
+    </div>
+    <label class="row">Citizen
+      <select id="persona"></select>
+    </label>
+    <div id="kioskBar" class="kiosk hidden">
+      <label class="row">Operator <input id="operator" value="Kavitha, e-Sevai Vikravandi"></label>
+      <label class="chk"><input type="checkbox" id="offline"> Kiosk network offline</label>
+      <span id="queued" class="pill warn hidden"></span>
+      <div class="muted small">Sign-language video assist and large-text screen in pilot.</div>
+    </div>
+    <div id="smsBar" class="kiosk hidden small">Text-only path for deaf and speech-impaired citizens: the same 4 questions by SMS. Type replies below.</div>
+
+    <div class="official">🛡️ Official Haq number <b id="officialNo">1800-425-4242</b> · SMS only from <b id="senderId">HAQGOV</b> · never asks for money, OTP or bank details</div>
+
+    <div class="phone">
+      <div class="screen" id="screen"><div class="idle">Press <b>Call</b> to give a free missed call. Haq calls back from the official number.</div></div>
+      <div class="inputline">
+        <input id="say" placeholder="Speak or type the answer…" autocomplete="off">
+        <button id="mic" title="Speak (Chrome)">🎤</button>
+        <button id="send">Send</button>
+      </div>
+      <div class="buffer" id="buffer"></div>
+      <div class="keypad" id="keypad"></div>
+      <div class="callrow">
+        <button id="call" class="green">📞 Call</button>
+        <button id="hang" class="red" disabled>Hang up</button>
+      </div>
+    </div>
+    <button id="scam" class="scam">🚨 Simulate a scam call to this citizen</button>
+
+    <h3>SMS on this phone</h3>
+    <div id="sms" class="sms"></div>
+    <div class="smsreply">
+      <button data-sms="STATUS" class="ghost">Reply STATUS</button>
+      <button data-sms="STOP" class="ghost danger">Reply STOP (withdraw consent)</button>
+    </div>
+  </section>
+
+  <!-- OFFICER -->
+  <section class="col wide">
+    <h2><span class="num">2</span> Officer dashboard <small>Special Tahsildar (Social Security) · Differently Abled Welfare Officer · human approval before anything is final</small></h2>
+    <div id="stats" class="stats"></div>
+    <div id="apps"></div>
+    <h3>Helper desk: human handoffs &amp; scam reports</h3>
+    <div id="tickets"></div>
+  </section>
+
+  <!-- AUDIT -->
+  <section class="col">
+    <h2><span class="num">3</span> Audit trail</h2>
+    <p class="muted small">Every AI step, consent, call check and officer decision is hash-chained. No names stored here, only masked phone numbers.</p>
+    <div class="row gap">
+      <button id="verify" class="ghost">Verify chain</button>
+      <button id="tamper" class="ghost danger">Tamper test</button>
+    </div>
+    <div id="verifyOut" class="small"></div>
+    <div id="audit" class="audit"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
