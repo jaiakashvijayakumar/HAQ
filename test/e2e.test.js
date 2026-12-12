@@ -24,11 +24,11 @@ const appsOf = async (phone) => (await get('/api/state')).applications.filter((a
   ok(app.evaluation.eligible.map((x) => x.id).sort().join() === 'ADIP,IGNOAPS,VAY_VANDANA', 'Murugan gets old-age pension + ADIP + Vay Vandana');
 
   // 2. Anti-scam: fake caller → verification says fake → report
-  let v = await post('/api/verify-call', { phone: '9000000001', lang: 'ta', callerNumber: '+91 79042 18837' });
+  let v = await post('/api/verify-call', { phone: '9000000001', lang: 'ta', callerNumber: '+91 XXXXX 00000' });
   ok(v.genuine === false && /போலி/.test(v.prompt), 'call from an unofficial number is declared fake');
-  v = await post('/api/verify-call', { phone: '9000000001', lang: 'en', callerNumber: '1800-425-4242' });
+  v = await post('/api/verify-call', { phone: '9000000001', lang: 'en', callerNumber: '1800-000-4242' });
   ok(v.genuine === true, 'a real Haq callback from the official number verifies as genuine');
-  const rep = await post('/api/scam-report', { phone: '9000000001', lang: 'ta', callerNumber: '+91 79042 18837', note: 'asked OTP' });
+  const rep = await post('/api/scam-report', { phone: '9000000001', lang: 'ta', callerNumber: '+91 XXXXX 00000', note: 'asked OTP' });
   ok(/TK-/.test(rep.ticket), 'scam report creates a 1930 ticket');
   // pressing 9 mid-call reports and continues
   r = await post('/api/call', { phone: '9000000099', lang: 'en' });

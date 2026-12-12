@@ -15,7 +15,7 @@ Murugan, 71, partially blind, farm labourer in Vikravandi taluk (Villupuram, Tam
 ## What Haq does
 
 1. **Missed call** to the official number (or SMS "HAQ" if deaf, or walk into an e-Sevai centre).
-2. **Official callback** in Tamil (Hindi, English in the demo; 22 languages via Bhashini in the pilot). Every call says: *Haq never asks for money, OTP or bank details. Press 9 to report a scam.*
+2. **Official callback** in Tamil, Hindi or English (22 languages via Bhashini in the pilot). Every call says: *Haq never asks for money, OTP or bank details. Press 9 to report a scam.*
 3. **4 questions** by voice, keypad or SMS: age, marital status, disability, existing pension.
 4. **Second consent**, then records are fetched (Aadhaar, TN PDS ration card, UDID disability ID, CRS death record, NSAP pension list). No uploads.
 5. **Versioned rules decide** eligibility for every elderly/disability scheme (one monthly pension only). The AI only understands speech and writes explanations and a case summary.

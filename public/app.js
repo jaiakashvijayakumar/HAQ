@@ -171,7 +171,7 @@ const SCAM_LINES = {
   hi: 'नमस्ते जी, मैं हक़ पेंशन ऑफ़िस से बोल रहा हूँ। आपकी पेंशन मंज़ूर हो गई है। ₹500 प्रोसेसिंग फ़ीस भरिए और फ़ोन पर आया OTP बताइए।',
   en: 'Hello sir, I am calling from the Haq pension office. Your pension is approved. Pay a ₹500 processing fee and tell me the OTP you just received.',
 };
-const SCAM_NUMBER = '+91 79042 18837';
+const SCAM_NUMBER = '+91 XXXXX 00000';
 $('#scam').onclick = () => {
   $('#screen').querySelector('.idle')?.remove();
   const lang = $('#lang').value;
